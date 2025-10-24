@@ -212,22 +212,27 @@ function decreaseBombCount() {
 }
 
 function addFlag(element) {
-  element.innerHTML = "";
+  if (!element.dataset.originalContent) {
+    element.dataset.originalContent = element.innerHTML;
+  }
 
+  element.innerHTML = "";
   element.classList.add("flag");
 
   let flag = document.createElement("span");
   flag.textContent = "🏳️";
 
   element.appendChild(flag);
-
   decreaseBombCount();
 }
 
 function removeFlag(element) {
   element.innerHTML = "";
-
   element.classList.remove("flag");
+
+  if (element.dataset.originalContent !== undefined) {
+    element.innerHTML = element.dataset.originalContent;
+  }
 
   increaseBombCount();
 }
